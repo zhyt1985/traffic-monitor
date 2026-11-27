@@ -1,0 +1,55 @@
+# ==============================================================================
+# Traffic Monitor — .gitignore
+# Strictly excludes local capture data, privacy-sensitive logs, secrets & builds
+# ==============================================================================
+
+# --- Privacy & Captured Traffic Data (NEVER COMMIT) ---
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.csv
+*.pcap
+*.pcapng
+*.log
+*.pid
+
+# --- Local Secrets, Proxy Subscriptions & User Settings (NEVER COMMIT) ---
+.env
+.env.*
+settings.json
+*secret*
+*clash*.yaml
+*clash*.yml
+*mihomo*.yaml
+*mihomo*.yml
+
+# --- macOS / Windows / IDE Junk ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Rust / Cargo Build Artifacts ---
+target/
+daemon/target/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# --- Bundled Daemon Binary (staged only during local packaging) ---
+desktop/src-tauri/resources/*
+!desktop/src-tauri/resources/.gitkeep
+
+# --- Node / Frontend Build Artifacts ---
+node_modules/
+desktop/node_modules/
+desktop/dist/
+
+# --- C / Native Build Artifacts ---
+*.o
+*.a
+*.out

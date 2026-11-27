@@ -1,0 +1,1 @@
+# Bundled daemon binary is copied here by scripts/package-macos.sh before `npm run tauri build`.
