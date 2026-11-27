@@ -91,6 +91,7 @@ let mockSettings: AppSettings = {
   idle_threshold_mb: 10,
   whitelist_apps: "",
   minimize_to_tray: true,
+  hide_dock_on_close: true,
   show_tray_title: true,
   tray_display_mode: "vpn_quota",
   tray_window: "today",

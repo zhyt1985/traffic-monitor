@@ -102,6 +102,7 @@ export interface AppSettings {
   idle_threshold_mb: number;
   whitelist_apps: string;
   minimize_to_tray: boolean;
+  hide_dock_on_close: boolean;
   show_tray_title: boolean;
   tray_display_mode: TrayDisplayMode;
   tray_window: TrayWindowMode;

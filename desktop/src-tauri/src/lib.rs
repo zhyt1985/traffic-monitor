@@ -231,6 +231,29 @@ fn send_native_notification(title: String, body: String) -> Result<(), String> {
     }
 }
 
+#[cfg(target_os = "macos")]
+const APP_ICON_PNG: &[u8] = include_bytes!("../icons/icon.png");
+
+#[cfg(target_os = "macos")]
+extern "C" {
+    fn tm_restore_dock_icon(png_bytes: *const u8, len: std::os::raw::c_int);
+}
+
+fn show_main_window(app: &tauri::AppHandle) {
+    #[cfg(target_os = "macos")]
+    {
+        let _ = app.set_activation_policy(tauri::ActivationPolicy::Regular);
+        unsafe {
+            tm_restore_dock_icon(APP_ICON_PNG.as_ptr(), APP_ICON_PNG.len() as std::os::raw::c_int);
+        }
+    }
+    if let Some(win) = app.get_webview_window("main") {
+        let _ = win.unminimize();
+        let _ = win.show();
+        let _ = win.set_focus();
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -276,11 +299,7 @@ pub fn run() {
                 .on_menu_event(|app, event| {
                     let id = event.id.as_ref();
                     if id == "show" {
-                        if let Some(win) = app.get_webview_window("main") {
-                            let _ = win.unminimize();
-                            let _ = win.show();
-                            let _ = win.set_focus();
-                        }
+                        show_main_window(app);
                     } else if id == "quit" {
                         app.exit(0);
                     } else if let Some(mode) = id.strip_prefix("tray_mode:") {
@@ -307,12 +326,7 @@ pub fn run() {
                         ..
                     } = event
                     {
-                        let app = tray.app_handle();
-                        if let Some(win) = app.get_webview_window("main") {
-                            let _ = win.unminimize();
-                            let _ = win.show();
-                            let _ = win.set_focus();
-                        }
+                        show_main_window(tray.app_handle());
                     }
                 });
 
@@ -328,6 +342,12 @@ pub fn run() {
                 if cfg.minimize_to_tray {
                     api.prevent_close();
                     let _ = window.hide();
+                    #[cfg(target_os = "macos")]
+                    if cfg.hide_dock_on_close {
+                        let _ = window
+                            .app_handle()
+                            .set_activation_policy(tauri::ActivationPolicy::Accessory);
+                    }
                 }
             }
         })

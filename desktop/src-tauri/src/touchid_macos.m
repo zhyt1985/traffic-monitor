@@ -1,6 +1,27 @@
+#import <AppKit/AppKit.h>
 #import <Foundation/Foundation.h>
 #import <LocalAuthentication/LocalAuthentication.h>
 #include <string.h>
+
+void tm_restore_dock_icon(const unsigned char *png_bytes, int len) {
+    if (!png_bytes || len <= 0) {
+        return;
+    }
+    @autoreleasepool {
+        NSData *data = [NSData dataWithBytes:png_bytes length:(NSUInteger)len];
+        NSImage *img = [[NSImage alloc] initWithData:data];
+        if (!img) {
+            return;
+        }
+        if ([NSThread isMainThread]) {
+            [NSApp setApplicationIconImage:img];
+        } else {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [NSApp setApplicationIconImage:img];
+            });
+        }
+    }
+}
 
 int tm_touchid_available(void) {
     @autoreleasepool {

@@ -243,6 +243,23 @@ export function SettingsModal({ settings, saving, onSave, onClose }: Props) {
                 />
                 <span>点击窗口红叉时最小化到顶部菜单栏托盘（保持后台通知）</span>
               </label>
+              <label
+                className="toggle-row"
+                style={{
+                  paddingLeft: 22,
+                  opacity: draft.minimize_to_tray ? 1 : 0.5,
+                }}
+              >
+                <input
+                  type="checkbox"
+                  disabled={!draft.minimize_to_tray}
+                  checked={draft.hide_dock_on_close}
+                  onChange={(e) =>
+                    setDraft({ ...draft, hide_dock_on_close: e.target.checked })
+                  }
+                />
+                <span>隐藏到托盘时同时隐藏 macOS 程序坞 (Dock) 图标，仅保留菜单栏图标</span>
+              </label>
               <label className="toggle-row">
                 <input
                   type="checkbox"
